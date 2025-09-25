@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MyAssets Vault</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-auth-compat.js"></script>
+</head>
+<body>
+
+    <div id="auth-container" class="container">
+        <h1>MyAssets Vault</h1>
+        <p>Please sign in to continue</p>
+        <input type="email" id="email" placeholder="Email">
+        <input type="password" id="password" placeholder="Password">
+        <button id="login-btn">Login</button>
+        <button id="signup-btn">Sign Up</button>
+        <p id="auth-error" class="error-message"></p>
+    </div>
+
+    <div id="app-container" class="container hidden">
+
+        <header>
+            <h2>MyAssets Vault</h2>
+            <button id="logout-btn">Logout</button>
+        </header>
+
+        <main id="home-screen">
+            <h3>Assets Overview</h3>
+            <div id="assets-grid" class="grid-view">
+                </div>
+            <button id="add-asset-btn" class="fab">+</button>
+        </main>
+
+        <section id="detail-screen" class="hidden">
+            <nav>
+                <button id="back-to-home-btn">&larr; Back</button>
+            </nav>
+            <div id="asset-detail-content">
+                </div>
+        </section>
+
+    </div>
+
+    <div id="add-asset-modal" class="modal-container hidden">
+        <div class="modal-content">
+            <h3>Add New Asset</h3>
+            <input type="text" id="new-asset-name" placeholder="Asset Name (e.g., My Laptop)">
+            <label for="new-asset-category">Category</label>
+            <select id="new-asset-category">
+                <option value="Electronics">Electronics</option>
+                <option value="Vehicles">Vehicles</option>
+                <option value="Properties">Properties</option>
+                <option value="Investments">Investments</option>
+                <option value="Education">Education</option>
+                <option value="Other">Other</option>
+            </select>
+            <div class="modal-actions">
+                <button id="save-asset-btn">Save</button>
+                <button id="cancel-asset-btn">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

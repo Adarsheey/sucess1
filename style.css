@@ -1,0 +1,246 @@
+:root {
+    --primary-blue: #2F80ED;
+    --primary-green: #27AE60;
+    --light-gray: #f2f2f2;
+    --text-color: #333;
+    --white: #ffffff;
+    --danger: #eb5757;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    background-color: var(--light-gray);
+    margin: 0;
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: 100vh;
+}
+
+.container {
+    background-color: var(--white);
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    width: 100%;
+    max-width: 400px;
+    box-sizing: border-box;
+}
+
+/* --- Authentication --- */
+#auth-container {
+    text-align: center;
+}
+#auth-container h1 {
+    color: var(--primary-blue);
+}
+#auth-container input {
+    width: calc(100% - 20px);
+    padding: 10px;
+    margin-bottom: 10px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+}
+#auth-container button {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 8px;
+    background-color: var(--primary-blue);
+    color: var(--white);
+    font-size: 16px;
+    cursor: pointer;
+    margin-top: 5px;
+}
+#auth-container #signup-btn {
+    background-color: var(--primary-green);
+}
+.error-message {
+    color: var(--danger);
+    margin-top: 10px;
+}
+
+
+/* --- App Header --- */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--light-gray);
+    padding-bottom: 10px;
+    margin-bottom: 20px;
+}
+header h2 {
+    margin: 0;
+    color: var(--text-color);
+}
+#logout-btn {
+    background: none;
+    border: 1px solid #ccc;
+    padding: 8px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+/* --- Home Screen --- */
+.grid-view {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+}
+.asset-card {
+    background-color: var(--primary-blue);
+    color: var(--white);
+    padding: 20px;
+    border-radius: 10px;
+    text-align: center;
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+.asset-card:nth-child(even) {
+    background-color: var(--primary-green);
+}
+.asset-card:hover {
+    transform: translateY(-5px);
+}
+.asset-icon {
+    font-size: 36px;
+}
+.asset-name {
+    margin-top: 10px;
+    font-weight: 500;
+}
+
+/* --- Floating Action Button --- */
+.fab {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background-color: var(--primary-blue);
+    color: white;
+    font-size: 30px;
+    border: none;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    cursor: pointer;
+}
+
+/* --- Detail Screen --- */
+#detail-screen nav button {
+    background: none;
+    border: none;
+    font-size: 16px;
+    color: var(--primary-blue);
+    cursor: pointer;
+    margin-bottom: 20px;
+}
+.detail-header {
+    text-align: center;
+    margin-bottom: 20px;
+}
+.detail-header .asset-icon {
+    font-size: 50px;
+    color: var(--primary-blue);
+}
+.detail-header h3 {
+    margin: 10px 0 0;
+}
+
+.document-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background-color: var(--light-gray);
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 10px;
+}
+.document-info span {
+    display: block;
+    color: #666;
+    font-size: 14px;
+}
+.delete-doc-btn {
+    background-color: var(--danger);
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 30px;
+    height: 30px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+#upload-form {
+    margin-top: 20px;
+    padding: 15px;
+    background-color: #eef;
+    border-radius: 8px;
+}
+#upload-form input[type="text"] {
+    width: calc(100% - 22px);
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    margin-bottom: 10px;
+}
+#upload-form button {
+    width: 100%;
+    padding: 10px;
+    border: none;
+    border-radius: 5px;
+    background-color: var(--primary-green);
+    color: white;
+    cursor: pointer;
+}
+
+/* --- Modal --- */
+.modal-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.modal-content {
+    background-color: white;
+    padding: 20px;
+    border-radius: 12px;
+    width: 90%;
+    max-width: 350px;
+}
+.modal-content input, .modal-content select {
+    width: calc(100% - 22px);
+    padding: 10px;
+    margin-top: 10px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+}
+.modal-actions {
+    margin-top: 20px;
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+}
+.modal-actions button {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+#save-asset-btn {
+    background-color: var(--primary-green);
+    color: white;
+}
+
+/* --- Utility Classes --- */
+.hidden {
+    display: none !important;
+}
